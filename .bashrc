@@ -30,8 +30,12 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
+figlet -f slant "$HOST"
 # shellcheck disable=SC2139
 alias config="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 alias k=kubecolor
 alias v=nvim
+if [ -f /usr/libexec/bash-preexec/bash-preexec.sh ]; then
+  source /usr/libexec/bash-preexec/bash-preexec.sh
+fi
 eval "$(atuin init bash)"

@@ -34,4 +34,4 @@ unset rc
 alias config="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 alias k=kubecolor
 alias v=nvim
-# eval "$(atuin init bash)"
+eval "$(atuin init bash)"

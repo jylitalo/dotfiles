@@ -14,6 +14,8 @@ if [[ "$PATH" != "$HOME/.local/bin:$HOME/bin:"* ]]; then
 fi
 if [[ "$TERM" == "xterm-ghostty" ]]; then
     TERM="xterm"
+elif [[ "$TERM" != "dumb" ]]; then
+    figlet -f slant "$(hostname)"
 fi
 export PATH TERM
 
@@ -30,12 +32,11 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
-figlet -f slant "$(hostname)"
 # shellcheck disable=SC2139
 alias config="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 alias k=kubecolor
 alias v=nvim
 if [ -f /usr/libexec/bash-preexec/bash-preexec.sh ]; then
-  source /usr/libexec/bash-preexec/bash-preexec.sh
+    source /usr/libexec/bash-preexec/bash-preexec.sh
+    eval "$(atuin init bash)"
 fi
-eval "$(atuin init bash)"

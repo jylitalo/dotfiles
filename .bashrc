@@ -30,7 +30,7 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
-figlet -f slant "$HOST"
+figlet -f slant "$(hostname)"
 # shellcheck disable=SC2139
 alias config="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 alias k=kubecolor

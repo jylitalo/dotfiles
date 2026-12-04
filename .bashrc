@@ -7,6 +7,7 @@ if [ -f /etc/bashrc ]; then
 fi
 
 # User specific environment
+export EDITOR=nvim
 export LANG=C.UTF-8
 if [[ "$PATH" != "$HOME/.local/bin:$HOME/bin:"* ]]; then
     PATH="$HOME/.local/bin:$HOME/bin:$PATH"
